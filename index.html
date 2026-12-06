@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      src="https://kit.fontawesome.com/4cee224d3a.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <section id="landing">
+      <div class="row">
+        <nav>
+          <div class="nav__logo">
+            <figure class="nav__logo--wrapper">
+              <img src="./assets/logo.png" alt="" class="nav__logo--img" />
+            </figure>
+            <div class="nav__logo--title">blinker</div>
+          </div>
+          <ul class="nav__links">
+            <li class="nav__li">
+              <a href="" class="nav__link link__hover-effect">Home</a>
+            </li>
+            <li class="nav__li">
+              <a href="" class="nav__link link__hover-effect"
+                >Explore Genshin</a
+              >
+            </li>
+            <li class="nav__li">
+              <a href="" class="nav__link purple nav__link--primary">CONTACT</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container">
+        <div class="row">
+          <header>
+            <div class="header__description">Browse Genshin Characters</div>
+            <div class="search__bar">
+              <input
+                autocomplete="off"
+                type="text"
+                placeholder="Search for characters by name, vision, or weapon type"
+              />
+              <i
+                onclick="search()"
+                class="fa-solid fa-magnifying-glass purple"
+              ></i>
+            </div>
+          </header>
+        </div>
+      </div>
+    </section>
+    <section id="search">
+      <div class="container">
+        <div class="row">
+          <div class="filter__container">
+            <h1 class="search__title">
+              Search results<span class="search__title--addons">:</span>
+            </h1>
+            <select id="filter" onchange="filterCharacters(event)">
+              <option value="" disabled selected>Sort</option>
+              <option value="ALPHABETICAL">A-Z</option>
+              <option value="REVERSE_ALPHABETICAL">Z-A</option>
+              <option value="NEWEST">Release Date</option>
+            </select>
+          </div>
+          <div class="result__container">
+            <div class="characters"></div>
+            <i class="fa-solid fa-spinner loading__spinner"></i>
+            <div class="no__result--container">
+              <img src="./assets/paimon.png" class="no__result--img" alt="" />
+              <h3 class="no__result--text">
+                Could not find any matches related to your search.
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="footer__logo">
+            <img src="./assets/logo.png" alt="" class="footer__logo--img" />
+            <div class="footer__logo--title">blinker</div>
+          </div>
+          <div class="copyright">© 2026 blinker All Rights Reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
