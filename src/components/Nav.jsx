@@ -40,7 +40,7 @@ const Nav = ({ data, onSearch, setLoading, setText }) => {
           </div>
           <ul className="nav__links">
             <li className="nav__li">
-              <a href="" className="nav__link link__hover-effect">
+              <a href="/" className="nav__link link__hover-effect">
                 Home
               </a>
             </li>
@@ -49,8 +49,8 @@ const Nav = ({ data, onSearch, setLoading, setText }) => {
                 Explore Genshin
               </a>
             </li>
-            <li className="nav__li">
-              <a href="" className="nav__link purple nav__link--primary">
+            <li className="nav__li disabled">
+              <a className="nav__link purple nav__link--primary">
                 CONTACT
               </a>
             </li>

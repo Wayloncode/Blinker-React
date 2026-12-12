@@ -100,6 +100,10 @@ nav {
   color: #f9e643;
 }
 
+.disabled {
+  cursor: not-allowed;
+}
+
 .link__hover-effect:after {
   content: "";
   position: absolute;

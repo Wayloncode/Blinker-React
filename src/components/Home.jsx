@@ -42,7 +42,7 @@ const Home = ({ data, setFilteredData, loading, text }) => {
           <div className="result__container">
             <div className="characters">
               {data[0] === null ? (
-                "before search"
+                null
               ) : data.length === 0 ? (
                 <div className="no__result--container">
                   <img src={paimonPNG} className="no__result--img" alt="" />
