@@ -2,9 +2,18 @@ import blinkerLogo from "../assets/logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
-const Nav = ({ data, onSearch, setLoading }) => {
+const Nav = ({ data, onSearch, setLoading, setText }) => {
   const [searchValue, setSearchValue] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  function redirect() {
+    if (location.pathname !== "/") {
+      navigate("/");
+    }
+  }
 
   function search() {
     const filteredData = data.filter((character) =>
@@ -15,23 +24,9 @@ const Nav = ({ data, onSearch, setLoading }) => {
       setLoading(false);
     }, 300);
     onSearch(filteredData);
+    setText(searchValue);
+    redirect();
   }
-
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        search();
-      }
-
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
 
   return (
     <section id="landing">
@@ -73,6 +68,9 @@ const Nav = ({ data, onSearch, setLoading }) => {
                 placeholder="Search for characters by name, vision, or weapon type"
                 onChange={(event) => {
                   setSearchValue(event.target.value);
+                }}
+                onKeyUp={(event) => {
+                  event.key === "Enter" && search();
                 }}
               />
               <FontAwesomeIcon

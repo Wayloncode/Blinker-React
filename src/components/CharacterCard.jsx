@@ -1,6 +1,6 @@
-const CharacterCard = ({ character }) => {
+const CharacterCard = ({ character, onClick }) => {
   return (
-    <div className="character">
+    <div className="character" onClick={onClick}>
       <div className="character__card">
         <figure className="character__img--wrapper">
           <img src={`https://genshin-api-f73a.onrender.com/characters/${character.id}/icon`} alt="" className="character__img" />

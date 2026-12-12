@@ -1,8 +1,11 @@
 import CharacterCard from "./CharacterCard";
 import paimonPNG from "../assets/paimon.png";
 import SkeletonCard from "./SkeletonCard";
+import { useNavigate } from "react-router-dom";
 
-const Home = ({ data, setFilteredData, loading }) => {
+const Home = ({ data, setFilteredData, loading, text }) => {
+  const navigate = useNavigate();
+  
   function sortData(criteria) {
     if (criteria === "ALPHABETICAL") {
       setFilteredData([...data].sort((a, b) => a.name.localeCompare(b.name)));
@@ -21,7 +24,7 @@ const Home = ({ data, setFilteredData, loading }) => {
         <div className="row">
           <div className="filter__container">
             <h1 className="search__title">
-              Search results<span className="search__title--addons">:</span>
+              Search results {!!text ? `for "${text}"` : null}:
             </h1>
             <select
               id="filter"
@@ -50,11 +53,18 @@ const Home = ({ data, setFilteredData, loading }) => {
               ) : (
                 data
                   .slice(0, 6)
-                  .map((char) => (loading ? <SkeletonCard key={char.id}/> :
-                    <CharacterCard character={char} key={char.id} />
-                  ))
+                  .map((char) =>
+                    loading ? (
+                      <SkeletonCard key={char.id} />
+                    ) : (
+                      <CharacterCard
+                        character={char}
+                        key={char.id}
+                        onClick={() => {navigate(`/${char.name}`)}}
+                      />
+                    ),
+                  )
               )}
-              
             </div>
           </div>
         </div>

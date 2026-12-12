@@ -10,6 +10,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+  max-height: 880px;
 }
 
 li {
@@ -94,6 +95,9 @@ nav {
 
 .purple {
   color: #6030b1;
+}
+.yellow {
+  color: #f9e643;
 }
 
 .link__hover-effect:after {
@@ -282,45 +286,131 @@ header {
   visibility: visible;
 }
 
-.result__container {
+.result__container, .details__container {
   display: flex;
   justify-content: center;
   max-width: 1000px;
   margin: 0 auto;
 }
 
+.back {
+  display: inline-block;
+  margin-left: 16px;
+}
 
-.vision__skeleton, .nation__skeleton, .weapon__skeleton, .release__skeleton, .name__skeleton {
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.char__portrait {
+  width: 100%;
+  border-radius: 20px;
+  height: auto;
+  max-height: 880px;
+}
+
+.details__container {
+  display: flex;
+  justify-content: start;
+  padding: 40px;
+}
+
+.text__container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.character__deets {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 15px;
+  margin-left: 30px;
+}
+
+.character__deets h3 {
+  margin-bottom: 10px;
+}
+
+.character__deets p {
+  color: #6e6e6e;
+}
+
+.rarity {
+  display: inline-block;
+  margin-right: 1px;
+}
+
+.vision__skeleton,
+.nation__skeleton,
+.weapon__skeleton,
+.release__skeleton,
+.name__skeleton {
   background-color: lightgray;
   height: 21.6px;
   margin-top: 4px;
 }
 
 .name__skeleton {
-    width: 100%;
-    height: 37.6px;
-    margin: 0;
+  width: 100%;
+  height: 37.6px;
+  margin: 0;
 }
 
 .vision__skeleton {
-    width: 90%;
+  width: 90%;
 }
 .nation__skeleton {
-    width: 75%;
+  width: 75%;
 }
 .weapon__skeleton {
-    width: 50%;
+  width: 50%;
 }
 .release__skeleton {
-    width: 25%;
+  width: 25%;
 }
 
 .image__skeleton {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+.portrait__skeleton {
+  width: 100%;
+  border-radius: 20px;
+  aspect-ratio: 558 / 992;
+  max-height: 880px;
+  background-color: lightgray;
+}
+
+.category__skeleton {
+  background-color: lightgray;
+  height: 25.6px;
+  margin-bottom: 10px;
+  width: 60%;
+}
+
+.detail__skeleton {
+  background-color: lightgray;
+  height: 21.6px;
+}
+
+.banner__wrapper {
+  width: 100%;
+  max-width: 393px;
+}
+
+.width__100 {
+  width: 100%;
+}
+
+.text__container--skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
 
 /* FOOTER */
 
@@ -352,6 +442,11 @@ footer .row {
 
 .copyright {
   color: #fff;
+}
+
+h1.search__title:hover {
+  display: inline-block;
+  cursor: pointer;
 }
 
 /* LARGE TABLETS */
