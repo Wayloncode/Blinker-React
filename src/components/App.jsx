@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Layout from "./Layout";
 import Nav from "./Nav";
 import Home from "./Home";
 import { useEffect, useState } from "react";
