@@ -23,7 +23,7 @@ function App() {
   }, []);
   return (
     <>
-      <Router>
+      <Router basename="/Blinker-React">
         <Nav data={data} onSearch={setFilteredData} setLoading={setLoading} setText={setText}/>
         <Routes>
           <Route path="/" element={<Home data={filteredData} setFilteredData={setFilteredData} loading={loading} text={text}/>}></Route>
